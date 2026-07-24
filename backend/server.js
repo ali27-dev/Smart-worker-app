@@ -16,7 +16,7 @@ const app = express();
 const allowedOrigins = [
   /^http:\/\/localhost:\d+$/,
   "https://your-actual-project-name.vercel.app", // ← confirm this matches exactly
-];
+] || [/^http:\/\/localhost:\d+$/, /^https:\/\/.*\.vercel\.app$/];
 
 app.use(
   cors({
