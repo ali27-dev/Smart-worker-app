@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0b0d12;
+  --color-surface: #171b23;
+  --color-surface-input: #12151b;
+  --color-border: #262b34;
+
+  --color-orange: #f2792b;
+  --color-orange-dark: #da6a22;
+  --color-orange-light: #fdeee4;
+
+  --color-teal: #14b8a6;
+  --color-teal-dark: #0d9488;
+  --color-teal-light: #e4f3f1;
+
+  --color-brick: #e5484d;
+  --color-brick-light: #3d1a1b;
+
+  --color-text: #f5f6f7;
+  --color-muted: #8b93a1;
+  --color-label: #5c6472;
+
+  --font-display: "Barlow Semi Condensed", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --radius-card: 20px;
+}
+@import "tailwindcss";
+
+/* (keep the @theme block above this) */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-text font-body antialiased;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display font-bold text-text tracking-tight;
+    line-height: 1.15;
+  }
+
+  h1 {
+    @apply text-3xl md:text-5xl;
+  }
+  h2 {
+    @apply text-2xl md:text-3xl;
+  }
+  h3 {
+    @apply text-xl md:text-2xl;
+  }
+  h4 {
+    @apply text-lg font-semibold;
+  }
+
+  p {
+    @apply text-muted leading-relaxed;
+  }
+  a {
+    @apply text-orange hover:text-orange-dark transition-colors;
+  }
+
+  label {
+    @apply text-xs font-semibold text-label uppercase tracking-wider;
+  }
+
+  input,
+  textarea,
+  select {
+    @apply w-full bg-surface-input border border-border rounded-xl px-4 py-3 text-text
+           placeholder:text-label
+           focus:outline-none focus:ring-2 focus:ring-orange/40 focus:border-orange
+           transition-shadow;
+  }
+
+  button {
+    @apply font-medium transition-all duration-150;
+  }
+  ::selection {
+    @apply bg-orange/30;
+  }
+
+  :focus-visible {
+    outline: 2px solid #f2792b;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  /* Ambient glow background — apply to full-page wrappers like auth screens */
+  .glow-bg {
+    position: relative;
+    isolation: isolate;
+  }
+  .glow-bg::before,
+  .glow-bg::after {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 9999px;
+    filter: blur(120px);
+    z-index: -1;
+  }
+  .glow-bg::before {
+    background: #f2792b;
+    opacity: 0.1;
+    top: -100px;
+    left: -100px;
+  }
+  .glow-bg::after {
+    background: #14b8a6;
+    opacity: 0.08;
+    bottom: -100px;
+    right: -100px;
+  }
+
+  .card {
+    @apply bg-surface border border-border rounded-card p-8 shadow-2xl shadow-black/40;
+  }
+
+  .btn-primary {
+    @apply bg-orange text-white px-5 py-3 rounded-xl font-semibold
+           hover:bg-orange-dark active:scale-[0.98] transition-all
+           shadow-lg shadow-orange/20
+           disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-ghost {
+    @apply bg-surface-input border border-border text-text px-5 py-3 rounded-xl font-medium
+           hover:bg-white/5 transition-all;
+  }
+
+  .ticket-card {
+    @apply bg-surface rounded-card border border-border border-l-4 p-5
+           hover:border-white/20 transition-colors;
+  }
+  .ticket-card.status-active {
+    @apply border-l-teal;
+  }
+  .ticket-card.status-pending {
+    @apply border-l-orange;
+  }
+  .ticket-card.status-closed {
+    @apply border-l-white/15;
+  }
+  .ticket-card.status-rejected {
+    @apply border-l-brick;
+  }
+
+  .grade-stamp {
+    @apply font-mono font-bold text-sm inline-flex items-center justify-center
+           w-12 h-12 rounded-full border-2 -rotate-6 select-none;
+  }
+  .grade-stamp.grade-high {
+    @apply border-teal text-teal bg-teal/10;
+  }
+  .grade-stamp.grade-mid {
+    @apply border-orange text-orange bg-orange/10;
+  }
+  .grade-stamp.grade-low {
+    @apply border-brick text-brick bg-brick-light;
+  }
+
+  .section-label {
+    @apply font-mono text-xs uppercase tracking-widest text-label;
+  }
+}
