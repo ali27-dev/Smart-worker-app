@@ -13,10 +13,20 @@ connectDB();
 
 const app = express();
 
+const allowedOrigins = [
+  /^http:\/\/localhost:\d+$/, // local dev
+  "https://smart-worker.vercel.app", // your production frontend — update after step 2 of Part 2
+];
+
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || /^http:\/\/localhost:\d+$/.test(origin)) {
+      if (
+        !origin ||
+        allowedOrigins.some((o) =>
+          o instanceof RegExp ? o.test(origin) : o === origin
+        )
+      ) {
         callback(null, true);
       } else {
         callback(new Error("Not allowed by CORS"));
