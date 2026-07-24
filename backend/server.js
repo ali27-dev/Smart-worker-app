@@ -14,8 +14,8 @@ connectDB();
 const app = express();
 
 const allowedOrigins = [
-  /^http:\/\/localhost:\d+$/, // local dev
-  "https://smart-worker.vercel.app", // your production frontend — update after step 2 of Part 2
+  /^http:\/\/localhost:\d+$/,
+  "https://your-actual-project-name.vercel.app", // ← confirm this matches exactly
 ];
 
 app.use(
