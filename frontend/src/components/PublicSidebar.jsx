@@ -1,10 +1,8 @@
 import { Link, useLocation } from "react-router-dom";
-import { useState } from "react";
 
 const NAV = [
   { to: "/", label: "Home", icon: "home" },
   { to: "/jobs", label: "Browse Jobs", icon: "search" },
-  { to: "/#features", label: "Why Smart Worker", icon: "spark" },
 ];
 
 const ICONS = {
@@ -20,7 +18,6 @@ const ICONS = {
       <path d="M21 21l-4.3-4.3" />
     </>
   ),
-  spark: <path d="M13 2L3 14h7l-1 8 11-13h-7l1-7z" />,
 };
 
 const Icon = ({ name }) => (
@@ -47,25 +44,43 @@ export default function PublicSidebar({ mobileOpen, onClose }) {
         <div
           className="fixed inset-0 bg-black/60 z-40 lg:hidden"
           onClick={onClose}
+          aria-hidden="true"
         />
       )}
 
       <aside
         className={`fixed lg:sticky top-0 left-0 h-screen w-64 bg-surface border-r border-border
-                    flex flex-col z-50 transition-transform duration-200
+                    flex flex-col z-50 transition-transform duration-200 ease-out
                     ${
                       mobileOpen
                         ? "translate-x-0"
                         : "-translate-x-full lg:translate-x-0"
                     }`}
       >
-        <div className="p-5 border-b border-border">
+        <div className="p-5 border-b border-border flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2" onClick={onClose}>
             <span className="w-2 h-2 rounded-full bg-orange" />
             <span className="font-display font-extrabold text-base text-text">
               Smart Worker
             </span>
           </Link>
+          <button
+            onClick={onClose}
+            className="lg:hidden text-muted hover:text-text"
+            aria-label="Close menu"
+            type="button"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <path d="M6 6l12 12M6 18L18 6" />
+            </svg>
+          </button>
         </div>
 
         <nav className="flex-1 px-3 py-4">
