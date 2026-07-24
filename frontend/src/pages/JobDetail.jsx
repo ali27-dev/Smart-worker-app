@@ -64,9 +64,9 @@ export default function JobDetail() {
           </div>
           {(job.salaryMin || job.salaryMax) && (
             <p className="font-mono text-lg font-semibold text-teal whitespace-nowrap">
-              {formatMoney(job.salaryMin, job.currency)}
+              {formatMoney(job.salaryMin, job.currency)} |
               {job.salaryMax
-                ? `–${formatMoney(job.salaryMax, job.currency)}`
+                ? ` ${formatMoney(job.salaryMax, job.currency)}`
                 : ""}
               /mo
             </p>

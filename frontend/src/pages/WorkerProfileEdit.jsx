@@ -171,7 +171,7 @@ export default function WorkerProfileEdit() {
             <div>
               <label>Headline</label>
               <input
-                placeholder="e.g. Experienced Welder"
+                placeholder="e.g. Experienced Freelancer"
                 value={form.headline || ""}
                 onChange={update("headline")}
                 className="mt-2"
@@ -229,11 +229,12 @@ export default function WorkerProfileEdit() {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label>County</label>
+                <label>Country</label>
                 <input
                   value={form.county || ""}
                   onChange={update("county")}
                   className="mt-2"
+                  placeholder="Pakistan"
                 />
               </div>
               <div>
@@ -265,7 +266,7 @@ export default function WorkerProfileEdit() {
                 <label>Expected Salary</label>
                 <input
                   type="number"
-                  placeholder="Monthly amount"
+                  placeholder="Monthly amount in PKR"
                   value={form.expectedSalary}
                   onChange={update("expectedSalary")}
                   className="mt-2"

@@ -125,7 +125,7 @@ export default function JobListings() {
               ))}
             </select>
             <input
-              placeholder="County"
+              placeholder="Country"
               value={filters.county}
               onChange={update("county")}
             />

@@ -9,7 +9,7 @@ const initialState = {
   password: "",
   role: "worker",
   phone: "",
-  county: "",
+  country: "",
   skills: "",
   companyName: "",
   industry: "",
@@ -114,7 +114,7 @@ export default function Register() {
               </svg>
               <input
                 id="fullName"
-                placeholder="Jane Doe"
+                placeholder="Hamad Iqbal"
                 value={form.fullName}
                 onChange={update("fullName")}
                 className="pl-11"
@@ -196,22 +196,22 @@ export default function Register() {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label htmlFor="phone">Phone (optional)</label>
+              <label htmlFor="phone">Phone Num</label>
               <input
                 id="phone"
-                placeholder="+254 700 000 000"
+                placeholder="+92 300 000 000 0"
                 value={form.phone}
                 onChange={update("phone")}
                 className="mt-2"
               />
             </div>
             <div>
-              <label htmlFor="county">County</label>
+              <label htmlFor="country">Country</label>
               <input
-                id="county"
-                placeholder="Nairobi"
-                value={form.county}
-                onChange={update("county")}
+                id="country"
+                placeholder="Pakistan"
+                value={form.country}
+                onChange={update("country")}
                 className="mt-2"
               />
             </div>

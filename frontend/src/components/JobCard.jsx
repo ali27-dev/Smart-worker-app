@@ -88,9 +88,9 @@ export default function JobCard({
         <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-start gap-2 shrink-0">
           {(job.salaryMin || job.salaryMax) && (
             <p className="font-mono text-sm font-semibold text-teal whitespace-nowrap">
-              {formatMoney(job.salaryMin, job.currency)}
+              {formatMoney(job.salaryMin, job.currency)} |
               {job.salaryMax
-                ? `–${formatMoney(job.salaryMax, job.currency)}`
+                ? ` ${formatMoney(job.salaryMax, job.currency)}`
                 : ""}
               /mo
             </p>

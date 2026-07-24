@@ -216,7 +216,7 @@ export default function PostJob() {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label>County</label>
+              <label>Country</label>
               <input
                 value={form.county}
                 onChange={update("county")}
@@ -235,7 +235,7 @@ export default function PostJob() {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label>Salary Min</label>
+              <label>Salary Min in PKR</label>
               <input
                 type="number"
                 value={form.salaryMin}
@@ -244,7 +244,7 @@ export default function PostJob() {
               />
             </div>
             <div>
-              <label>Salary Max</label>
+              <label>Salary Max in PKR</label>
               <input
                 type="number"
                 value={form.salaryMax}

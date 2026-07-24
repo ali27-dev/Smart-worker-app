@@ -178,7 +178,7 @@ export default function EditJob() {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label>County</label>
+              <label>Country</label>
               <input
                 value={form.county}
                 onChange={update("county")}

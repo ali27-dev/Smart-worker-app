@@ -125,7 +125,7 @@ export default function EmployerProfileEdit() {
             <div>
               <label>Country</label>
               <select
-                value={form.country || "Kenya"}
+                value={form.country || "Pakistan"}
                 onChange={update("country")}
                 className="mt-2"
               >
@@ -142,10 +142,10 @@ export default function EmployerProfileEdit() {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label>County</label>
+                <label>Country</label>
                 <input
                   value={form.county || ""}
-                  onChange={update("county")}
+                  onChange={update("country")}
                   className="mt-2"
                 />
               </div>
