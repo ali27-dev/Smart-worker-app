@@ -12,6 +12,7 @@ dotenv.config();
 connectDB();
 
 const app = express();
+
 const allowedOrigins = [
   /^http:\/\/localhost:\d+$/,
   /^https:\/\/.*\.vercel\.app$/,
